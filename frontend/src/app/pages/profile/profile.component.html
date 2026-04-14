@@ -1,0 +1,30 @@
+<h2>My Bookings</h2>
+
+<div *ngIf="bookings.length === 0">
+  No bookings yet.
+</div>
+
+<ul *ngIf="bookings.length > 0">
+  <li *ngFor="let booking of bookings" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+    <div><strong>Movie:</strong> {{ booking.movie_title }}</div>
+    <div><strong>Cinema:</strong> {{ booking.cinema_name }}</div>
+    <div><strong>Date:</strong> {{ booking.show_date }}</div>
+    <div><strong>Time:</strong> {{ booking.start_time }}</div>
+    <div><strong>Seats:</strong> {{ booking.seats }}</div>
+    <div><strong>Seat Numbers:</strong> {{ booking.seat_numbers?.join(', ') }}</div>
+    <div><strong>Booked At:</strong> {{ booking.booked_at }}</div>
+
+    <!-- 🎯 Add this block to show payment info -->
+    <div *ngIf="booking.payment_status">
+      <strong>Payment Status:</strong> {{ booking.payment_status }}<br>
+      <strong>Amount:</strong> ₹{{ booking.amount }}<br>
+      <strong>Method:</strong> {{ booking.payment_method }}<br>
+      <strong>Paid At:</strong> {{ booking.paid_at | date:'short' }}
+    </div>
+    <div *ngIf="!booking.payment_status">
+      <strong>Payment Status:</strong> Pending
+    </div>
+
+    <button (click)="cancelBooking(booking.booking_id)" style="margin-top: 8px;">Cancel Booking</button>
+  </li>
+</ul>

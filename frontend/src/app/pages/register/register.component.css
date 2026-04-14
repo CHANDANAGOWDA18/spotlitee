@@ -1,0 +1,166 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e1e1e, #292929);
+}
+
+.register-card {
+  background-color: #fff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 20px;
+}
+
+.register-card h2 {
+  margin-bottom: 24px;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.register-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.register-card input {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.register-card button {
+  background-color: #f84464;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.register-card button:hover {
+  background-color: #d93654;
+}
+
+.login-link {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.login-redirect {
+  color: #007bff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.login-redirect:hover {
+  text-decoration: underline;
+  color: #0056b3;
+  transform: scale(1.02);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  flex: 1;
+  padding-right: 40px; /* space for the icon */
+}
+
+.toggle-icon {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.2rem;
+}
+
+.validation-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+body {
+  font-family: 'Segoe UI', 'Inter', sans-serif;
+  background-color: #1e1e1e;
+  color: #333;
+}
+
+h2, h3, h4 {
+  font-weight: 600;
+  color: #111;
+}
+
+.register-card button {
+  background-color: #f84464;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease-in-out;
+}
+
+.register-card button:hover {
+  background-color: #d93654;
+  transform: scale(1.03);
+}
+
+.register-card input {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.register-card input:focus {
+  border-color: #f84464;
+  box-shadow: 0 0 0 2px rgba(248, 68, 100, 0.2);
+}
+
+.register-container {
+  background: linear-gradient(135deg, #1e1e1e, #292929);
+  min-height: 100vh;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 18px;
+  color: red;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-message {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}

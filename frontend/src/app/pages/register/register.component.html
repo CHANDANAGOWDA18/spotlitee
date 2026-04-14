@@ -1,0 +1,59 @@
+<app-toast *ngIf="toastMessage" [message]="toastMessage" [type]="toastType"></app-toast>
+<div class="register-container">
+  <div class="register-card">
+    <img src="C:\Users\TARUN\OneDrive\TARUN\INTERN PROJECT\spot-lite\frontend\src\assets\logo.png" alt="Spot-Lite Logo" class="logo" />
+    <p class="tagline">Join now to book your favorite shows in seconds!</p>
+    <h2>Create your Spot-Lite Account</h2>
+
+    <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+      <input type="text" placeholder="Full Name" name="name" [(ngModel)]="user.name" required />
+
+      <input type="email" placeholder="Email Address" name="email" [(ngModel)]="user.email" required />
+
+      <div class="input-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Password"
+          name="password"
+          [(ngModel)]="user.password"
+          required
+        />
+        <span class="material-icons toggle-icon" (click)="showPassword = !showPassword">
+          {{ showPassword ? 'visibility_off' : 'visibility' }}
+        </span>
+      </div>
+      <div class="validation-message" *ngIf="user.password.length > 0 && user.password.length < 6">
+        Password must be at least 6 characters.
+      </div>
+
+      <div class="input-wrapper">
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          placeholder="Confirm Password"
+          name="confirmPassword"
+          [(ngModel)]="user.confirmPassword"
+          required
+        />
+        <span class="material-icons toggle-icon" (click)="showConfirmPassword = !showConfirmPassword">
+          {{ showConfirmPassword ? 'visibility_off' : 'visibility' }}
+        </span>
+      </div>
+      <div class="validation-message" *ngIf="user.confirmPassword && user.password !== user.confirmPassword">
+        Passwords do not match.
+      </div>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading? 'Registering...' : 'Register Now' }}
+      </button>
+      <div class="form-message" [style.color]="messageColor">
+        {{ message }}
+      </div>
+    </form>
+
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login" class="login-redirect">Login here</a>
+    </p>
+
+  </div>
+</div>

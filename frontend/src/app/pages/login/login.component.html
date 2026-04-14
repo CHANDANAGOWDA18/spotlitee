@@ -1,0 +1,31 @@
+<app-toast *ngIf="toastMessage" [message]="toastMessage" [type]="toastType"></app-toast>
+<div class="login-container">
+  <div class="login-card">
+    <img src="C:\Users\TARUN\OneDrive\TARUN\INTERN PROJECT\spot-lite\frontend\src\assets\logo.png" alt="Spot-Lite Logo" class="logo" />
+    <h2>Login to Spot-Lite</h2>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <input type="email" placeholder="Email" name="email" [(ngModel)]="user.email" required />
+
+      <div class="input-wrapper">
+        <input [type]="showPassword ? 'text' : 'password'" placeholder="Password" name="password" [(ngModel)]="user.password" required />
+        <span class="material-icons toggle-icon" (click)="showPassword = !showPassword">
+          {{ showPassword ? 'visibility_off' : 'visibility' }}
+        </span>
+      </div>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <div class="form-message" [style.color]="messageColor">
+      {{ message }}
+    </div>
+
+    <p class="register-link">
+      New to Spot-Lite?
+      <a routerLink="/register" class="register-redirect">Create an account</a>
+    </p>
+  </div>
+</div>

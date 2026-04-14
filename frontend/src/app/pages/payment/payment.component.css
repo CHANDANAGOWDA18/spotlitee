@@ -1,0 +1,40 @@
+.payment-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+
+.summary p {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.payment-method {
+  margin: 15px 0;
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.pay-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #ff4757;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pay-btn:hover {
+  background-color: #e84118;
+}

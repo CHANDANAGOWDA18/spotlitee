@@ -1,0 +1,24 @@
+<div class="success-container" style="text-align: center; padding: 20px;">
+  <h2>✅ Booking Confirmed!</h2>
+
+  <div *ngIf="loading">
+    <p>Loading booking details...</p>
+  </div>
+
+  <div *ngIf="!loading && booking" class="ticket-box" style="border: 1px solid #ccc; padding: 20px; max-width: 500px; margin: 20px auto;">
+    <h3 style="margin-bottom: 10px;">🎟 Your Ticket</h3>
+
+    <p><strong>Movie:</strong> {{ booking.movie_title }}</p>
+    <p><strong>Cinema:</strong> {{ booking.cinema_name }}</p>
+    <p><strong>Date:</strong> {{ booking.show_date }}</p>
+    <p><strong>Time:</strong> {{ booking.start_time }}</p>
+    <p><strong>Seats:</strong> {{ booking.seat_numbers?.join(', ') }}</p>
+    <p><strong>Booking ID:</strong> {{ booking.booking_id }}</p>
+
+    <div *ngIf="qrCodeDataUrl" class="qr-section" style="margin-top: 20px;">
+      <img [src]="qrCodeDataUrl" alt="QR Code" style="height: 150px; width: 150px;" />
+    </div>
+
+    <button [disabled]="!qrCodeDataUrl" (click)="downloadPDF()" >⬇ Download Ticket</button>
+  </div>
+</div>

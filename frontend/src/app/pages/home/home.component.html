@@ -1,0 +1,77 @@
+<app-navbar></app-navbar>
+<header>
+  <img src="C:\Users\TARUN\OneDrive\TARUN\INTERN PROJECT\spot-lite\frontend\src\assets\logo.png" alt="Spot-Lite Logo" />
+  
+  <!-- <div class="search-bar-container">
+    <input
+      type="text"
+      placeholder="Search for movies..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearchChange()"
+    />
+
+    <div class="suggestions" *ngIf="searchTerm">
+      <div *ngIf="notFound" class="not-found">❌ No movies found</div>
+
+      <div *ngFor="let result of searchResults" (click)="selectMovie(result)" class="suggestion-item">
+        🎬 {{ result.title }}
+      </div>
+
+      <div class="history">
+        <h5>Recent Searches:</h5>
+        <div *ngFor="let item of searchHistory" class="history-item">
+          {{ item }}
+          <span (click)="removeFromHistory(item)">❌</span>
+        </div>
+      </div>
+    </div>
+  </div> -->
+</header>
+
+
+<h2>🎬🍿</h2>
+
+<div style="margin-bottom: 20px;">
+  <label><strong>Choose City:</strong></label>
+  <select [(ngModel)]="selectedCity" (change)="onCityChange()">
+    <option value="">--Select--</option>
+    <option *ngFor="let city of cities" [value]="city.name">{{ city.name }}</option>
+  </select>
+</div>
+
+<div *ngIf="movies.length > 0">
+  <h3>Movies in {{ selectedCity }}</h3>
+  <ul>
+    <li *ngFor="let movie of movies" (click)="onMovieSelect(movie)" style="cursor: pointer; padding: 8px; border: 1px solid #ccc; margin: 5px; border-radius: 4px;">
+      🎥 {{ movie.title }}
+    </li>
+  </ul>
+</div>
+
+<div *ngIf="selectedMovie" class="movie-detail-card">
+  <img [src]="selectedMovie.poster_url" alt="{{ selectedMovie.title }}" />
+  <h2>{{ selectedMovie.title }}</h2>
+  <p><strong>Genre:</strong> {{ selectedMovie.genre }}</p>
+  <p><strong>Language:</strong> {{ selectedMovie.language }}</p>
+  <p><strong>Duration:</strong> {{ selectedMovie.duration_minutes }} minutes</p>
+</div>
+
+<div *ngIf="cinemas.length > 0">
+  <h3>Cinemas showing {{ selectedMovie?.title }}</h3>
+  <ul>
+    <li *ngFor="let cinema of cinemas" (click)="onCinemaSelect(cinema)" style="cursor: pointer; padding: 8px; border: 1px solid #ccc; margin: 5px; border-radius: 4px;">
+      🏢 {{ cinema.name }}
+    </li>
+  </ul>
+</div>
+
+<div *ngIf="shows.length > 0">
+  <h3>Available Show Timings at {{ selectedCinema?.name }}</h3>
+  <ul>
+    <li *ngFor="let show of shows" style="margin-bottom: 10px;">
+      🕒 {{ show.show_date }} at {{ show.start_time }}
+      <button (click)="goToBooking(show.id)" style="margin-left: 10px;">Book</button>
+    </li>
+  </ul>
+</div>
+

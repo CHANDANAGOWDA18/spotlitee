@@ -1,0 +1,36 @@
+<h2>🎟 Select Your Seats</h2>
+
+<div *ngIf="loading">Loading seats...</div>
+
+<div *ngIf="!loading">
+  <div class="seat-grid">
+    <div *ngFor="let row of [].constructor(totalRows); let rowIndex = index" class="row">
+      <button
+        *ngFor="let col of [].constructor(totalCols); let colIndex = index"
+        [ngClass]="{
+          'booked': isBooked(getSeatLabel(rowIndex, colIndex)),
+          'selected': isSelected(getSeatLabel(rowIndex, colIndex))
+        }"
+        [disabled]="isBooked(getSeatLabel(rowIndex, colIndex))"
+        (click)="toggleSeat(getSeatLabel(rowIndex, colIndex))"
+      >
+        {{ getSeatLabel(rowIndex, colIndex) }}
+      </button>
+    </div>
+  </div>
+
+  <p>Selected Seats: {{ selectedSeats.join(', ') }}</p>
+</div>
+
+<!-- <div style="margin-top: 20px;">
+  <label for="payment">Select Payment Method:</label>
+  <select [(ngModel)]="paymentMethod" id="payment" required>
+    <option value="" disabled selected>Select method</option>
+    <option value="UPI">UPI</option>
+    <option value="Credit Card">Credit Card</option>
+    <option value="Debit Card">Debit Card</option>
+    <option value="Net Banking">Net Banking</option>
+  </select>
+</div> -->
+
+<button (click)="goToPayment()">Proceed to Payment</button>
